@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Challenge</title>
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 10px;
+  text-align: center;
+}
+
+.question { margin-bottom: 20px; text-align: left; }
+
+label { display: block; padding: 8px 0; font-size: 16px; }
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #007AFF;
+  color: white;
+}
+
+#error { color: red; margin-top: 20px; }
+
+#success {
+  display: none;
+  font-size: 20px;
+  margin-top: 30px;
+  color: green;
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-8px); }
+  100% { transform: translateX(0); }
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Answer All Questions Correctly</h1>
+<p>You must get <strong>100%</strong> to continue.</p>
+
+<form id="quiz">
+
+<div class="question">
+<p><strong>1. How much money was stolen from Kate and Caoimhe in Equity Point Hostel?</strong></p>
+<label><input type="radio" name="q1" value="A"> €100</label>
+<label><input type="radio" name="q1" value="B"> €120</label>
+<label><input type="radio" name="q1" value="C"> €5</label>
+<label><input type="radio" name="q1" value="D"> €300</label>
+</div>
+
+<div class="question">
+<p><strong>2. What was the nickname for our favourite waiter?</strong></p>
+<label><input type="radio" name="q2" value="A"> Mr. Smiles</label>
+<label><input type="radio" name="q2" value="B"> Khaliun’s habibi</label>
+<label><input type="radio" name="q2" value="C"> Cheshire Cat</label>
+<label><input type="radio" name="q2" value="D"> Moroccan Meat</label>
+</div>
+
+<div class="question">
+<p><strong>3. Who hated the overnight Malaga adventure the most?</strong></p>
+<label><input type="radio" name="q3" value="A"> Kate</label>
+<label><input type="radio" name="q3" value="B"> Caoimhe</label>
+<label><input type="radio" name="q3" value="C"> Khaliun</label>
+<label><input type="radio" name="q3" value="D"> Albha</label>
+</div>
+
+<div class="question">
+<p><strong>4. What event led to Caoimhe’s stripper era?</strong></p>
+<label><input type="radio" name="q4" value="A"> Getting called English</label>
+<label><input type="radio" name="q4" value="B"> Drank too many pints</label>
+<label><input type="radio" name="q4" value="C"> Ciara’s arrival</label>
+<label><input type="radio" name="q4" value="D"> All of the above</label>
+</div>
+
+<button type="button" onclick="check()">Submit</button>
+
+<p id="error"></p>
+
+<div id="success">
+  🎉 Habibi-Holiday hidden tapes UNLOCKED 🔓  
+  <br><br>
+  <button onclick="go()">Watch Video 🎬</button>
+</div>
+
+</form>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const answers = { q1:"B", q2:"C", q3:"C", q4:"D" };
+const quiz = document.getElementById("quiz");
+
+function check() {
+  document.getElementById("error").textContent = "";
+
+  for (let q in answers) {
+    const sel = document.querySelector(`input[name="${q}"]:checked`);
+    if (!sel || sel.value !== answers[q]) {
+      quiz.classList.add("shake");
+      setTimeout(() => quiz.classList.remove("shake"), 400);
+      document.getElementById("error").textContent =
+        "❌ Not quite! All answers must be correct.";
+      return;
+    }
+  }
+
+  document.getElementById("success").style.display = "block";
+  confetti();
+}
+
+function go() {
+  window.location.href = "https://youtu.be/wq-D-Ojq_Os";
+}
+
+/* CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let pieces = [];
+function confetti() {
+  for (let i = 0; i < 150; i++) {
+    pieces.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      r: Math.random()*6+4,
+      c: `hsl(${Math.random()*360},100%,50%)`,
+      v: Math.random()*3+2
+    });
+  }
+  animate();
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{
+    ctx.beginPath();
+    ctx.fillStyle=p.c;
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.y+=p.v;
+  });
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
